@@ -1,0 +1,276 @@
+  /* ===== Polices auto-hébergées (hors-ligne file:// — décision D1) =====
+     Atkinson Hyperlegible (Braille Institute, SIL OFL) : corps du texte —
+     lisibilité maximale, 17 px et plus.
+     Pixelify Sans (SIL OFL) : titres & accents — direction artistique.
+     Subset latin, .woff2, 3 fichiers ~17 Ko au total (PC modestes, D6).
+     Pixelify est une police VARIABLE : un seul fichier couvre 400–700. */
+  @font-face{font-family:'Atkinson Hyperlegible';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/ah-400.woff2') format('woff2');}
+  @font-face{font-family:'Atkinson Hyperlegible';font-style:normal;font-weight:700;font-display:swap;src:url('fonts/ah-700.woff2') format('woff2');}
+  @font-face{font-family:'Pixelify Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url('fonts/px-var.woff2') format('woff2');}
+
+  /* ===== Direction artistique « Sea of Stars » : ors chauds & corail sur bleus/teal profonds ===== */
+  :root{
+    --ink:#ece0c6; --ink-dim:#b9ad92;
+    --gold:#f2c14e; --gold-hi:#ffe9a8; --gold-deep:#b8791e;
+    --coral:#ff8a64; --coral-deep:#d9603f;
+    --teal:#3fb8ad;
+    --navy:#0c1226; --navy-2:#141d3a; --edge:#08101f;
+  }
+  html,body{
+    margin:0;padding:0;min-height:100%;
+    color:var(--ink);
+    /* S2 lisibilité : corps en Atkinson Hyperlegible (D1) ; titres restent en Pixelify Sans */
+    font-family:'Atkinson Hyperlegible','Trebuchet MS',system-ui,sans-serif;
+    font-size:17px;line-height:1.6;
+    letter-spacing:.3px;
+    background:
+      radial-gradient(1100px 680px at 80% -8%, rgba(255,138,100,.16), transparent 60%),
+      radial-gradient(900px 620px at 10% 12%, rgba(63,184,173,.14), transparent 62%),
+      radial-gradient(820px 560px at 52% 118%, rgba(96,74,150,.40), transparent 66%),
+      linear-gradient(180deg,#080d1c 0%,#0f1730 38%,#172244 66%,#241a37 100%);
+    background-attachment:fixed;
+    overflow-x:hidden;
+  }
+  /* deux couches d'étoiles CSS : parallaxe + scintillement, sans coût canvas */
+  body::before,body::after{content:"";position:fixed;inset:-20%;pointer-events:none;z-index:0;}
+  body::before{
+    background-image:
+      radial-gradient(1.4px 1.4px at 20px 30px,#fff,transparent),
+      radial-gradient(1.2px 1.2px at 140px 90px,#ffe9a8,transparent),
+      radial-gradient(1.6px 1.6px at 250px 40px,#cfe8ff,transparent),
+      radial-gradient(1.2px 1.2px at 90px 170px,#fff,transparent),
+      radial-gradient(1.6px 1.6px at 300px 200px,#ffd9a8,transparent),
+      radial-gradient(1.2px 1.2px at 210px 240px,#fff,transparent);
+    background-size:340px 300px;background-repeat:repeat;opacity:.55;
+    animation:twinkle 6s ease-in-out infinite alternate,driftA 90s linear infinite;
+  }
+  body::after{
+    background-image:
+      radial-gradient(1.6px 1.6px at 60px 60px,#fff,transparent),
+      radial-gradient(2px 2px at 220px 130px,#bfe6ff,transparent),
+      radial-gradient(1.6px 1.6px at 320px 260px,#ffe9a8,transparent),
+      radial-gradient(1.6px 1.6px at 160px 300px,#fff,transparent);
+    background-size:420px 380px;background-repeat:repeat;opacity:.7;
+    animation:twinkle 4s ease-in-out infinite alternate-reverse,driftB 60s linear infinite;
+  }
+  @keyframes twinkle{from{opacity:.28}to{opacity:.72}}
+  @keyframes driftA{from{background-position:0 0}to{background-position:-340px 300px}}
+  @keyframes driftB{from{background-position:0 0}to{background-position:420px -380px}}
+  #app{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;min-height:100vh;padding:20px 12px 30px;box-sizing:border-box;gap:14px;}
+  #cv{
+    /* M2-S3 : bornée à 960 px — sur desktop l'affichage est exactement ×3 du buffer logique (zéro flou). */
+    width:min(96vw,960px);image-rendering:pixelated;image-rendering:crisp-edges;
+    display:block;cursor:pointer;border-radius:10px;background:#04060f;
+    border:3px solid var(--gold-deep);
+    box-shadow:
+      0 0 0 3px var(--edge),
+      0 0 0 6px #263766,
+      0 0 26px rgba(255,217,122,.35),
+      0 0 70px rgba(63,184,173,.20),
+      0 20px 46px rgba(0,0,0,.6);
+    transition:box-shadow .3s ease;
+  }
+  #cv:hover{
+    box-shadow:
+      0 0 0 3px var(--edge),
+      0 0 0 6px #35497c,
+      0 0 34px rgba(255,217,122,.5),
+      0 0 90px rgba(63,184,173,.3),
+      0 20px 46px rgba(0,0,0,.6);
+  }
+  #foot{max-width:min(96vw,960px);margin-top:2px;font-size:17px;color:var(--ink-dim);text-align:center;line-height:1.6;text-shadow:0 2px 6px rgba(0,0,0,.6);}
+  #foot a{color:var(--gold);text-decoration:none;border-bottom:1px dotted rgba(242,193,78,.5);}
+  #foot a:hover{color:var(--gold-hi);}
+  #synth{
+    max-width:min(96vw,960px);margin-top:4px;
+    background:linear-gradient(180deg,#1e2a52,#17203d 55%,#131a30);
+    color:var(--ink);border:3px solid var(--gold-deep);border-radius:12px;
+    padding:22px 26px;font-size:17px;line-height:1.6;display:none;
+    box-shadow:0 0 0 3px var(--edge),0 0 30px rgba(242,193,78,.22),inset 0 0 60px rgba(63,184,173,.08);
+    animation:panelIn .5s cubic-bezier(.2,.8,.25,1) both;
+  }
+  @keyframes panelIn{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+  #synth h2{margin:0 0 12px 0;font-size:24px;font-weight:700;font-family:'Pixelify Sans','Trebuchet MS',sans-serif;color:var(--gold-hi);text-shadow:0 0 12px rgba(242,193,78,.5),0 2px 0 rgba(0,0,0,.5);}
+  #synth h2:not(:first-child){margin-top:24px;}
+  #synth table{border-collapse:collapse;width:100%;margin:12px 0 18px 0;font-size:17px;}
+  #synth th,#synth td{border:2px solid #35507f;padding:8px 10px;text-align:left;vertical-align:top;line-height:1.5;}
+  #synth th{background:linear-gradient(180deg,#2a3a66,#1f2c50);color:var(--gold-hi);}
+  #synth td{background:rgba(12,18,38,.5);}
+  #synth td:first-child{font-weight:600;background:rgba(31,44,80,.85);color:var(--ink);}
+  #synth .cards{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;}
+  #synth .card{
+    flex:1 1 220px;background:linear-gradient(180deg,#1c2748,#151d38);
+    border:2px solid #35507f;border-radius:8px;padding:12px 14px;font-size:17px;line-height:1.55;
+    box-shadow:inset 0 0 24px rgba(0,0,0,.35);
+    transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+  }
+  #synth .card:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 6px 20px rgba(0,0,0,.45),0 0 18px rgba(242,193,78,.28);}
+  #synth .card b{color:var(--coral);display:block;margin-bottom:5px;font-size:19px;text-shadow:0 0 10px rgba(255,138,100,.35);}
+  #synth p a{color:var(--teal);text-decoration:none;border-bottom:1px dotted rgba(63,184,173,.5);}
+  #synth p a:hover{color:#7fe6dc;}
+  #synth button{
+    font-family:inherit;font-size:17px;font-weight:700;color:#20160a;
+    background:linear-gradient(180deg,#ffe9a8,#f2c14e 55%,#cf9a2e);
+    border:2px solid #7a5410;border-radius:8px;padding:9px 20px;cursor:pointer;margin-top:14px;
+    box-shadow:0 3px 0 #7a5410,0 0 18px rgba(242,193,78,.35);
+    transition:transform .12s ease,box-shadow .12s ease,filter .12s ease;
+  }
+  #synth button:hover{filter:brightness(1.08);box-shadow:0 3px 0 #7a5410,0 0 26px rgba(255,217,122,.6);}
+  #synth button:active{transform:translateY(3px);box-shadow:0 0 0 #7a5410,0 0 18px rgba(242,193,78,.4);}
+
+  /* Certificat (M6-S1) */
+  .certif{
+    margin:16px 0 18px 0;
+    padding:18px 22px;
+    background:
+      radial-gradient(520px 220px at 50% -10%, rgba(255,233,168,.18), transparent 65%),
+      linear-gradient(180deg,#1a2348,#151d36 60%,#10172b);
+    border:3px solid var(--gold-deep);
+    border-radius:12px;
+    box-shadow:0 0 0 3px var(--edge),0 0 26px rgba(242,193,78,.18),inset 0 0 70px rgba(63,184,173,.06);
+    position:relative;
+  }
+  .certif::before{
+    content:"";
+    position:absolute;inset:8px;
+    border:2px solid rgba(255,233,168,.45);
+    border-radius:8px;
+    pointer-events:none;
+  }
+  .certif-head{text-align:center;margin:4px 0 10px 0;position:relative;z-index:1;}
+  .certif-head h3{margin:0;font-family:'Pixelify Sans','Trebuchet MS',sans-serif;font-size:22px;color:var(--gold-hi);text-shadow:0 0 12px rgba(242,193,78,.4),0 2px 0 rgba(0,0,0,.5);letter-spacing:.6px;text-transform:uppercase;}
+  .certif-sub{margin:4px 0 0 0;color:var(--ink-dim);font-size:16px;}
+  .certif-mention{margin:10px 0 8px 0;text-align:center;position:relative;z-index:1;font-size:17px;}
+  .certif-row{display:flex;justify-content:center;margin:10px 0;position:relative;z-index:1;}
+  .certif-field{display:flex;flex-direction:column;align-items:center;gap:6px;width:min(520px,92%);}
+  .certif-label{font-size:16px;color:var(--ink-dim);}
+  .certif-input{
+    width:100%;
+    font-family:inherit;font-size:17px;
+    color:var(--ink);
+    background:rgba(12,18,38,.7);
+    border:2px solid #35507f;
+    border-radius:8px;
+    padding:8px 12px;
+    box-sizing:border-box;
+    text-align:center;
+  }
+  .certif-input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 2px rgba(242,193,78,.25);}
+  .certif-date{margin:10px 0;text-align:center;position:relative;z-index:1;font-size:17px;color:var(--ink-dim);}
+  .certif-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0 8px 0;position:relative;z-index:1;}
+  .certif-actions button{margin-top:0;}
+  .certif-help{margin:6px 0 0 0;text-align:center;font-size:15px;color:var(--ink-dim);position:relative;z-index:1;}
+
+  /* LOT POLISH : focus clavier visible partout (clavier = public principal en classe) */
+  button:focus-visible,.certif-input:focus-visible{outline:3px solid var(--gold-hi);outline-offset:2px;}
+
+  /* Impression / PDF via window.print() */
+  @media print{
+    @page{size:A4;margin:12mm;}
+    html,body{background:#ffffff !important;color:#1a1408 !important;}
+    body::before,body::after{display:none !important;}
+    #app{padding:0;gap:0;}
+    #stage,#foot,#uiBar,#rotHint,#touch{display:none !important;}
+    #synth{
+      display:block !important;
+      max-width:100%;margin:0;
+      background:#ffffff !important;
+      color:#1a1408 !important;
+      border:none !important;
+      box-shadow:none !important;
+      animation:none !important;
+      padding:0;
+    }
+    #synth h2{color:#1a1408 !important;text-shadow:none !important;font-size:22px;}
+    #synth > p{color:#2a1f0f !important;}
+    #synth button{display:none !important;}
+    .certif{
+      margin:10mm 0 0 0;
+      padding:16mm 18mm;
+      background:#ffffff !important;
+      color:#1a1408 !important;
+      border:2px solid #b9a05a !important;
+      box-shadow:none !important;
+    }
+    .certif::before{border:1px solid rgba(185,160,90,.8);}
+    .certif-head h3{color:#1a1408 !important;text-shadow:none !important;}
+    .certif-sub,.certif-label,.certif-help{color:#3a2f14 !important;}
+    .certif-input{
+      background:transparent !important;
+      color:#1a1408 !important;
+      border:none !important;
+      border-bottom:1px solid #6b5a2a !important;
+      border-radius:0;
+      text-align:center;
+    }
+    .certif-date{color:#3a2f14 !important;}
+    .certif-actions{display:none !important;}
+  }
+
+  /* ===== T1 mobile : commandes tactiles (mode carte) + plein écran =====
+     Relecture UX (retour utilisateur) : la barre de commandes se place DESSOUS l'écran,
+     jamais en superposition — les dialogues et le bas du jeu restent entièrement visibles. */
+  #stage{position:relative;width:min(96vw,960px);}
+  #stage #cv{width:100%;}                    /* ratio natif 16/9 conservé (hauteur déduite du canvas) */
+
+  #touch{width:100%;margin-top:8px;display:flex;justify-content:space-between;align-items:center;gap:12px;}
+  #touch[hidden]{display:none;}              /* display:flex écraserait le [hidden] de l'UA sans cette règle */
+  .tc-cluster{display:flex;gap:10px;}
+
+  .tc{
+    touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+    -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+    min-width:64px;min-height:56px;padding:6px 10px;box-sizing:border-box;margin:0;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;line-height:1;
+    font-family:'Pixelify Sans','Trebuchet MS',sans-serif;font-weight:700;color:#241806;
+    background:linear-gradient(180deg,#ffe9a8,#f2c14e 55%,#cf9a2e);
+    border:3px solid #7a5410;border-radius:14px;
+    box-shadow:0 4px 0 #6b4a0f,0 0 14px rgba(242,193,78,.30),inset 0 1px 0 rgba(255,255,255,.5);
+    transition:transform .1s ease,box-shadow .1s ease;
+  }
+  .tc.big{min-width:76px;font-size:26px;}
+  .tc.lab{flex-direction:column;gap:0;padding-top:4px;padding-bottom:3px;}
+  .tc.lab b{font-size:24px;text-shadow:0 1px 0 rgba(255,255,255,.5);}
+  .tc.lab span{font-size:12px;color:#4a350e;letter-spacing:.4px;}
+  .tc:active,.tc.hold{transform:translateY(3px);box-shadow:0 1px 0 #6b4a0f,0 0 10px rgba(242,193,78,.35);}
+  .tc-menu{font-size:16px;min-height:44px;padding:7px 14px;}   /* en barre (plus de position absolue → plus aucun bouton superposé) */
+
+  #rotHint{max-width:min(96vw,960px);margin:0;font-size:16px;color:var(--gold-hi);text-align:center;text-shadow:0 2px 8px rgba(0,0,0,.7);}
+
+  /* LOT POLISH : barre de boutons plein écran + son (bouton son ajouté, même tenue visuelle) */
+  #uiBar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;}
+  /* Portail GitHub : bouton « Tous les jeux » (lien) — même tenue visuelle que les boutons. */
+  #btnAccueil{text-decoration:none;}
+  #btnAccueil:focus-visible,#btnFS:focus-visible,#btnMute:focus-visible{outline:3px solid var(--teal);outline-offset:2px;}
+  #btnFS,#btnMute,#btnAccueil{
+    font-family:'Pixelify Sans','Trebuchet MS',sans-serif;font-weight:700;font-size:15px;letter-spacing:.4px;
+    color:var(--gold);background:rgba(28,39,72,.55);border:2px solid var(--gold-deep);border-radius:9px;
+    padding:6px 16px;cursor:pointer;box-shadow:0 0 12px rgba(242,193,78,.18);
+    transition:color .15s ease,border-color .15s ease,box-shadow .15s ease;
+  }
+  #btnFS:hover,#btnMute:hover,#btnAccueil:hover{color:var(--gold-hi);border-color:var(--gold);box-shadow:0 0 18px rgba(242,193,78,.35);}
+
+  /* Plein écran : classe « fs » sur <html> = source unique de mise en page
+     (plein écran natif ET repli CSS si le navigateur n'expose pas l'API). */
+  html.fs{overflow:hidden;}
+  html.fs #app{padding:8px;gap:8px;justify-content:center;}
+  html.fs #foot{display:none;}                    /* pied de page masqué ; le bouton reste = voie de sortie (libellé « Quitter ») */
+  html.fs #stage{width:min(96vw,calc((100vh - 132px) * 16 / 9));} /* canvas 16/9 + barre de commandes (~72 px) + marges qui rentrent dans la fenêtre */
+
+  /* LOT POLISH : très petits écrans (≤420 px) — barre tactile compacte + zones sûres (encoche/encoche haute) */
+  @media (max-width:420px){
+    #app{padding:12px 8px calc(18px + env(safe-area-inset-bottom));}
+    #touch{padding:0 calc(env(safe-area-inset-right)) calc(env(safe-area-inset-bottom)) calc(env(safe-area-inset-left));}
+    .tc{min-width:56px;min-height:50px;}
+    .tc.big{min-width:66px;font-size:22px;}
+    .tc-menu{font-size:14px;}
+    #foot{font-size:15px;}
+  }
+
+  /* LOT POLISH : mouvement réduit (système) — étoiles statiques, pas de transitions de halos/boutons.
+     Côté canvas, fx.js applique déjà la même préférence (shake désactivé, _RM). */
+  @media (prefers-reduced-motion:reduce){
+    body::before,body::after{animation:none;}
+    #synth{animation:none;}
+    #cv,#btnFS,#btnMute,#btnAccueil,.tc,#synth button{transition:none;}
+  }

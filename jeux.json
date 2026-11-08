@@ -1,0 +1,12 @@
+{
+  "_commentaire": "Liste des jeux du dépôt — lue par la page d'accueil (index.html). Pour ajouter un jeu : 1) créer un dossier portant le nom du « slug » (ex. : revolution/) avec le jeu dedans (son index.html à la racine du dossier) ; 2) ajouter une entrée dans « jeux ».",
+  "jeux": [
+    {
+      "slug": "democratie",
+      "icone": "🏛️",
+      "chapitre": "Chapitre 3 · De la préhistoire au Moyen Âge",
+      "titre": "Athènes — Une première expérience de démocratie",
+      "description": "Explore la société athénienne à travers quatre destins — Damo, Lysias, Aglaïa et Théo. Déplace-toi sur la carte de la ville, réponds aux questions et découvre la première démocratie du monde."
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+/* ===== Portail « Les jeux de Monsieur FC » =================================
+   Même direction artistique que le jeu (« Sea of Stars » : ors & corail sur
+   bleus profonds). Les polices auto-hébergées sont réutilisées depuis
+   democratie/fonts/ (Atkinson Hyperlegible + Pixelify Sans, SIL OFL).
+   ============================================================================ */
+@font-face{font-family:'Atkinson Hyperlegible';font-style:normal;font-weight:400;font-display:swap;src:url('democratie/fonts/ah-400.woff2') format('woff2');}
+@font-face{font-family:'Atkinson Hyperlegible';font-style:normal;font-weight:700;font-display:swap;src:url('democratie/fonts/ah-700.woff2') format('woff2');}
+@font-face{font-family:'Pixelify Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url('democratie/fonts/px-var.woff2') format('woff2');}
+
+:root{
+  --ink:#ece0c6; --ink-dim:#b9ad92;
+  --gold:#f2c14e; --gold-hi:#ffe9a8; --gold-deep:#b8791e;
+  --coral:#ff8a64; --coral-deep:#d9603f;
+  --teal:#3fb8ad;
+  --navy:#0c1226; --navy-2:#141d3a; --edge:#08101f;
+}
+html,body{
+  margin:0;padding:0;min-height:100%;
+  color:var(--ink);
+  font-family:'Atkinson Hyperlegible','Trebuchet MS',system-ui,sans-serif;
+  font-size:17px;line-height:1.6;letter-spacing:.3px;
+  background:
+    radial-gradient(1100px 680px at 80% -8%, rgba(255,138,100,.16), transparent 60%),
+    radial-gradient(900px 620px at 10% 12%, rgba(63,184,173,.14), transparent 62%),
+    radial-gradient(820px 560px at 52% 118%, rgba(96,74,150,.40), transparent 66%),
+    linear-gradient(180deg,#080d1c 0%,#0f1730 38%,#172244 66%,#241a37 100%);
+  background-attachment:fixed;
+  overflow-x:hidden;
+}
+/* Deux couches d'étoiles CSS (comme le jeu) : parallaxe + scintillement. */
+body::before,body::after{content:"";position:fixed;inset:-20%;pointer-events:none;z-index:0;}
+body::before{
+  background-image:
+    radial-gradient(1.4px 1.4px at 20px 30px,#fff,transparent),
+    radial-gradient(1.2px 1.2px at 140px 90px,#ffe9a8,transparent),
+    radial-gradient(1.6px 1.6px at 250px 40px,#cfe8ff,transparent),
+    radial-gradient(1.2px 1.2px at 90px 170px,#fff,transparent),
+    radial-gradient(1.4px 1.4px at 300px 200px,#ffd9a8,transparent),
+    radial-gradient(1.2px 1.2px at 210px 240px,#fff,transparent);
+  background-size:340px 300px;background-repeat:repeat;opacity:.55;
+  animation:twinkle 6s ease-in-out infinite alternate,driftA 90s linear infinite;
+}
+body::after{
+  background-image:
+    radial-gradient(1.6px 1.6px at 60px 60px,#fff,transparent),
+    radial-gradient(2px 2px at 220px 130px,#bfe6ff,transparent),
+    radial-gradient(1.4px 1.4px at 320px 260px,#ffe9a8,transparent),
+    radial-gradient(1.6px 1.6px at 160px 300px,#fff,transparent);
+  background-size:420px 380px;background-repeat:repeat;opacity:.7;
+  animation:twinkle 4s ease-in-out infinite alternate-reverse,driftB 60s linear infinite;
+}
+@keyframes twinkle{from{opacity:.28}to{opacity:.72}}
+@keyframes driftA{from{background-position:0 0}to{background-position:-340px 300px}}
+@keyframes driftB{from{background-position:0 0}to{background-position:420px -380px}}
+
+.page{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:56px 20px 40px;box-sizing:border-box;}
+
+/* ----- En-tête ----- */
+.hero{text-align:center;margin:10px auto 44px;}
+.hero-kicker{margin:0 0 12px;font-family:'Pixelify Sans','Trebuchet MS',sans-serif;font-weight:700;font-size:14px;letter-spacing:.22em;text-transform:uppercase;color:var(--teal);}
+h1{margin:0;font-family:'Pixelify Sans','Trebuchet MS',sans-serif;font-weight:700;font-size:clamp(36px,6.5vw,58px);line-height:1.12;color:var(--gold-hi);text-shadow:0 0 28px rgba(242,193,78,.35);}
+h1 span{color:var(--coral);}
+.hero-sub{margin:16px auto 0;max-width:620px;color:var(--ink-dim);font-size:18px;}
+
+/* ----- Grille de jeux ----- */
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;}
+.carte{
+  display:flex;flex-direction:column;gap:10px;
+  padding:24px 22px 20px;box-sizing:border-box;
+  text-decoration:none;color:var(--ink);
+  background:linear-gradient(180deg,rgba(20,29,58,.88),rgba(12,18,38,.92));
+  border:1px solid rgba(242,193,78,.30);border-radius:14px;
+  box-shadow:0 10px 30px rgba(0,0,0,.35);
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+a.carte:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 16px 42px rgba(0,0,0,.5),0 0 26px rgba(242,193,78,.20);}
+a.carte:focus-visible{outline:3px solid var(--teal);outline-offset:3px;}
+.carte-icone{font-size:42px;line-height:1;}
+.carte-chapitre{font-family:'Pixelify Sans','Trebuchet MS',sans-serif;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);}
+.carte h2{margin:0;font-family:'Pixelify Sans','Trebuchet MS',sans-serif;font-weight:700;font-size:22px;line-height:1.25;color:var(--gold-hi);}
+.carte p{margin:0;flex:1;font-size:15px;color:var(--ink-dim);}
+.carte-cta{font-family:'Pixelify Sans','Trebuchet MS',sans-serif;font-weight:700;font-size:16px;color:var(--coral);}
+a.carte:hover .carte-cta{color:var(--gold-hi);}
+.carte-bientot{border-style:dashed;opacity:.85;}
+.carte-bientot .carte-cta{color:var(--ink-dim);}
+
+/* ----- Divers ----- */
+.noscript{grid-column:1/-1;text-align:center;color:var(--ink-dim);}
+.noscript a{color:var(--gold);}
+footer{margin-top:52px;text-align:center;font-size:14px;color:var(--ink-dim);}
+
+/* Mouvement réduit (système) : étoiles statiques, pas de transitions. */
+@media (prefers-reduced-motion:reduce){
+  body::before,body::after{animation:none;}
+  a.carte{transition:none;}
+}

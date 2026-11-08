@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Les jeux de Monsieur FC — Histoire 1re secondaire</title>
+<meta name="description" content="Jeux éducatifs d'histoire pour la 1re secondaire : choisis ton aventure.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏛️</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+
+  <header class="hero">
+    <p class="hero-kicker">Histoire · 1re secondaire</p>
+    <h1>Les jeux de <span>Monsieur&nbsp;FC</span></h1>
+    <p class="hero-sub">Chaque jeu te plonge dans un chapitre du cours d'histoire.<br>Choisis ton aventure : tu pourras télécharger un certificat de complétion en fin de parcours.</p>
+  </header>
+
+  <!-- Les cartes des jeux sont générées automatiquement à partir de jeux.json (script en bas de page). -->
+  <main id="jeux" class="grille" aria-label="Liste des jeux">
+    <noscript>
+      <p class="noscript">JavaScript est désactivé dans ton navigateur : la liste des jeux ne s'affiche pas.<br>
+      En attendant, tu peux jouer directement : <a href="democratie/">Athènes — Une première expérience de démocratie</a>.</p>
+    </noscript>
+  </main>
+
+  <footer>
+    <p>Les jeux sont jouables directement dans ton navigateur — aucune installation requise.</p>
+  </footer>
+
+</div>
+
+<script>
+/* ===== Portail : liste des jeux ============================================
+   La liste est lue dans jeux.json (fichier au même endroit).
+   Pour ajouter un futur jeu :
+     1) créer un dossier (ex. : revolution/) contenant le jeu, son index.html à la racine ;
+     2) ajouter une entrée dans jeux.json  (slug = nom du dossier).
+   Le script de secours (JEUX_FALLBACK) sert si jeux.json n'est pas accessible
+   (par ex. si la page est ouverte directement depuis le disque, en file://).
+   ============================================================================ */
+const JEUX_FALLBACK = [
+  {
+    slug: "democratie",
+    icone: "🏛️",
+    chapitre: "Chapitre 3 · De la préhistoire au Moyen Âge",
+    titre: "Athènes — Une première expérience de démocratie",
+    description: "Explore la société athénienne à travers quatre destins — Damo, Lysias, Aglaïa et Théo. Déplace-toi sur la carte de la ville, réponds aux questions et découvre la première démocratie du monde."
+  }
+];
+
+function creerCarte(j) {
+  const a = document.createElement("a");
+  a.className = "carte";
+  a.href = j.slug + "/";
+
+  const icone = document.createElement("span");
+  icone.className = "carte-icone";
+  icone.setAttribute("aria-hidden", "true");
+  icone.textContent = j.icone || "🎮";
+
+  const chap = document.createElement("span");
+  chap.className = "carte-chapitre";
+  chap.textContent = j.chapitre || "";
+
+  const h2 = document.createElement("h2");
+  h2.textContent = j.titre || j.slug;
+
+  const p = document.createElement("p");
+  p.textContent = j.description || "";
+
+  const cta = document.createElement("span");
+  cta.className = "carte-cta";
+  cta.textContent = "Jouer →";
+
+  a.append(icone, chap, h2, p, cta);
+  return a;
+}
+
+function creerCarteBientot() {
+  const b = document.createElement("div");
+  b.className = "carte carte-bientot";
+  b.setAttribute("role", "note");
+
+  const icone = document.createElement("span");
+  icone.className = "carte-icone";
+  icone.setAttribute("aria-hidden", "true");
+  icone.textContent = "📜";
+
+  const chap = document.createElement("span");
+  chap.className = "carte-chapitre";
+  chap.textContent = "Prochain chapitre";
+
+  const h2 = document.createElement("h2");
+  h2.textContent = "Un nouveau jeu arrive…";
+
+  const p = document.createElement("p");
+  p.textContent = "Suis le cours : le prochain chapitre aura bientôt son jeu.";
+
+  b.append(icone, chap, h2, p);
+  return b;
+}
+
+function afficher(liste) {
+  const grille = document.getElementById("jeux");
+  liste.forEach(function (j) { grille.appendChild(creerCarte(j)); });
+  grille.appendChild(creerCarteBientot());
+}
+
+fetch("jeux.json")
+  .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+  .then(function (data) {
+    const liste = Array.isArray(data) ? data : (data.jeux || []);
+    afficher(liste.length ? liste : JEUX_FALLBACK);
+  })
+  .catch(function () { afficher(JEUX_FALLBACK); });
+</script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Athènes — Une première expérience de démocratie</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <!-- M2-S3 : canvas visible 960×540 (échelle ×3 entière) ; le rendu logique reste en 320×180 dans un back-buffer (js/jeu.js). -->
+  <!-- T1 mobile : #stage = zone de mise en page ; les commandes tactiles forment une BARRE SOUS l'écran (jamais superposées → dialogues visibles). -->
+  <div id="stage">
+    <canvas id="cv" width="960" height="540"></canvas>
+    <!-- T1 mobile : barre de commandes du mode « carte » — visible uniquement sur écran tactile, pendant la carte (js/mobile.js). Ordre : menu | ◀▶ marche | Z E actions -->
+    <div id="touch" hidden>
+      <button type="button" class="tc tc-menu" id="tcMenu">↩ menu</button>
+      <div class="tc-cluster">
+        <button type="button" class="tc big" id="tcLeft" aria-label="Marcher vers la gauche — maintenir appuyé">◀</button>
+        <button type="button" class="tc big" id="tcRight" aria-label="Marcher vers la droite — maintenir appuyé">▶</button>
+      </div>
+      <div class="tc-cluster">
+        <button type="button" class="tc lab" id="tcJump"><b>Z</b><span>saut</span></button>
+        <button type="button" class="tc lab" id="tcAct"><b>E</b><span>action</span></button>
+      </div>
+    </div>
+  </div>
+  <!-- T1 mobile : astuce d'orientation (affichée sur téléphone en portrait, pendant la carte) -->
+  <p id="rotHint" hidden>📱 Pour une meilleure vue, tourne ton téléphone.</p>
+  <!-- T1 mobile : plein écran (API native + repli CSS si le navigateur ne la propose pas) + LOT POLISH : bouton son -->
+  <div id="uiBar">
+    <a id="btnAccueil" href="../">🏠 Tous les jeux</a>
+    <button type="button" id="btnFS">⛶ Plein écran</button>
+    <button type="button" id="btnMute" aria-pressed="false">🔊 Son</button>
+  </div>
+  <div id="foot">Souris ou clavier : Entrée/Espace pour avancer, 1-8 pour répondre selon le format (carte : clic sur une zone ou touches 1-8), M pour couper le son. Tactile (téléphone/tablette) : tap = cliquer ; en carte ◀ ▶ marcher, Z saut, E action, ↩ menu. Jeu éducatif — 1re secondaire, Histoire : basé sur le cahier « De la préhistoire au moyen âge » (ch. 3).</div>
+  <div id="synth">
+    <h2>Bravo ! Tu as terminé ton parcours à Athènes.</h2>
+    <p>Ta source de référence reste le chapitre 3 de ton cahier : « Une première expérience démocratique ».</p>
+    <p>Pour vérifier tes réponses, revois les sections : « La société athénienne », « L'éducation athénienne », « La vie politique à Athènes » et « La culture à Athènes ».</p>
+
+    <!-- Certificat de complétion (M6-S1) -->
+    <section id="certif" class="certif" aria-labelledby="certifTitle">
+      <header class="certif-head">
+        <h3 id="certifTitle">Certificat de complétion</h3>
+        <p class="certif-sub">Athènes — Une première expérience de démocratie</p>
+      </header>
+      <p class="certif-mention">Le présent certificat atteste que</p>
+      <div class="certif-row">
+        <label class="certif-field">
+          <span class="certif-label">Nom de l'élève</span>
+          <input id="certNom" class="certif-input" type="text" autocomplete="name" inputmode="text" maxlength="60" placeholder="Écris ton nom">
+        </label>
+      </div>
+      <div class="certif-row">
+        <label class="certif-field">
+          <span class="certif-label">Foyer / Groupe-classe</span>
+          <input id="certFoyer" class="certif-input" type="text" inputmode="text" maxlength="60" placeholder="Ex. : Groupe 01 / 1re secondaire">
+        </label>
+      </div>
+      <p class="certif-mention">a complété les quatre destins à Athènes (Damo, Lysias, Aglais, Théo).</p>
+      <p class="certif-date">Date : <span id="certDate"></span></p>
+      <div class="certif-actions">
+        <button type="button" id="btnCertPdf">Télécharger en PDF (impression)</button>
+        <button type="button" id="btnCertSave">Enregistrer les informations</button>
+      </div>
+      <p class="certif-help">Astuce : « Télécharger en PDF » ouvre la fenêtre d'impression du navigateur. Choisis « Enregistrer au format PDF » pour obtenir ton fichier.</p>
+    </section>
+
+    <button id="btnMenu">↩ Retour au menu</button>
+  </div>
+</div>
+<script src="js/donnees.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/certificat.js"></script>
+<script src="js/jeu.js"></script>
+<!-- T1 mobile : après jeu.js — abonne les commandes tactiles à uiOnMode/carteJump/carteAction/carteEsc -->
+<script src="js/mobile.js"></script>
+</body>
+</html>
