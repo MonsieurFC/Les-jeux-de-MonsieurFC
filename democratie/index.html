@@ -12,7 +12,7 @@
   <!-- T1 mobile : #stage = zone de mise en page ; les commandes tactiles forment une BARRE SOUS l'écran (jamais superposées → dialogues visibles). -->
   <div id="stage">
     <canvas id="cv" width="960" height="540"></canvas>
-    <!-- T1 mobile : barre de commandes du mode « carte » — visible uniquement sur écran tactile, pendant la carte (js/mobile.js). Ordre : menu | ◀▶ marche | Z E actions -->
+    <!-- T1 mobile : barre de commandes du mode « carte » — visible uniquement sur écran tactile, pendant la carte (js/mobile.js). Ordre : menu | ◀▶ marche | E action -->
     <div id="touch" hidden>
       <button type="button" class="tc tc-menu" id="tcMenu">↩ menu</button>
       <div class="tc-cluster">
@@ -20,7 +20,6 @@
         <button type="button" class="tc big" id="tcRight" aria-label="Marcher vers la droite — maintenir appuyé">▶</button>
       </div>
       <div class="tc-cluster">
-        <button type="button" class="tc lab" id="tcJump"><b>Z</b><span>saut</span></button>
         <button type="button" class="tc lab" id="tcAct"><b>E</b><span>action</span></button>
       </div>
     </div>
@@ -33,7 +32,7 @@
     <button type="button" id="btnFS">⛶ Plein écran</button>
     <button type="button" id="btnMute" aria-pressed="false">🔊 Son</button>
   </div>
-  <div id="foot">Souris ou clavier : Entrée/Espace pour avancer, 1-8 pour répondre selon le format (carte : clic sur une zone ou touches 1-8), M pour couper le son. Tactile (téléphone/tablette) : tap = cliquer ; en carte ◀ ▶ marcher, Z saut, E action, ↩ menu. Jeu éducatif — 1re secondaire, Histoire : basé sur le cahier « De la préhistoire au moyen âge » (ch. 3).</div>
+  <div id="foot">Souris ou clavier : Entrée/Espace pour avancer, 1-8 pour répondre selon le format (carte : clic sur une zone ou touches 1-8), M pour couper le son. Tactile (téléphone/tablette) : tap = cliquer ; en carte ◀ ▶ marcher, E action, ↩ menu. Jeu éducatif — 1re secondaire, Histoire : basé sur le cahier « De la préhistoire au moyen âge » (ch. 3).</div>
   <div id="synth">
     <h2>Bravo ! Tu as terminé ton parcours à Athènes.</h2>
     <p>Ta source de référence reste le chapitre 3 de ton cahier : « Une première expérience démocratique ».</p>
@@ -75,7 +74,7 @@
 <script src="js/fx.js"></script>
 <script src="js/certificat.js"></script>
 <script src="js/jeu.js"></script>
-<!-- T1 mobile : après jeu.js — abonne les commandes tactiles à uiOnMode/carteJump/carteAction/carteEsc -->
+<!-- T1 mobile : après jeu.js — abonne les commandes tactiles à uiOnMode/carteAction/carteEsc -->
 <script src="js/mobile.js"></script>
 </body>
 </html>

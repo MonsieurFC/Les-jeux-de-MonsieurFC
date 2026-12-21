@@ -1,10 +1,10 @@
 /* ===== T1 mobile : commandes tactiles du mode « carte » + plein écran =====
    Charge APRÈS js/jeu.js (scripts classiques : let/const/functions top-level de jeu.js —
-   CKEYS, carteJump, carteAction, carteEsc — sont accessibles ici comme dans un navigateur).
+   CKEYS, carteAction, carteEsc — sont accessibles ici comme dans un navigateur).
 
    Contraintes d'architecture (non négociables) :
    • Un SEUL comportement clavier/tactile : les boutons appellent exactement les mêmes
-     fonctions que le keydown de jeu.js (carteJump / carteAction / carteEsc, marche via
+     fonctions que le keydown de jeu.js (carteAction / carteEsc, marche via
      CKEYS « a »/« d ») — zéro logique dupliquée, zéro divergence possible.
    • Synchronisation d'affichage via uiOnMode(mode, !!CP), appelé par _uiSync() de jeu.js
      aux transitions de mode (pas de boucle rAF : le harnais headless réclame __raf pour
@@ -15,7 +15,7 @@
 /* ---------- utilitaires ---------- */
 function $(id) { try { return document.getElementById(id); } catch (e) { return null; } }
 const $touch = $("touch"), $rot = $("rotHint"), $btnFS = $("btnFS");
-const $tcL = $("tcLeft"), $tcR = $("tcRight"), $tcJ = $("tcJump"), $tcA = $("tcAct"), $tcM = $("tcMenu");
+const $tcL = $("tcLeft"), $tcR = $("tcRight"), $tcA = $("tcAct"), $tcM = $("tcMenu");
 
 /* Détection tactile : pointer:coarse, ontouchstart, ou maxTouchPoints > 0.
    Seam de test setTouchForce(v) : force la réponse (tools/test.js — le sandbox n'a pas
@@ -43,7 +43,7 @@ function isPortrait() {
 /* ---------- point d'entrée de synchro — appelé par _uiSync() de jeu.js ----------
    S11 : la couche tactile s'affiche aussi en carte d'Athènes (mode "carte_ville") —
    mais seulement le bouton ↩ (tcMenu → carteEsc = annulation) ; les commandes de
-   déplacement/action (tcLeft/tcRight/tcJump/tcAct) restent masquées (le joueur est gelé
+   déplacement/action (tcLeft/tcRight/tcAct) restent masquées (le joueur est gelé
    sur la carte, la sélection s'y fait à la souris/clavier). */
 function uiOnMode(m, hasCp) {
   const inZone = (m === "carte") && !!hasCp && hasTouch();
@@ -53,7 +53,6 @@ function uiOnMode(m, hasCp) {
   if ($rot) $rot.hidden = !(inZone && isPortrait());       /* l'astuce orientation n'a de sens qu'en zone */
   if ($tcL) $tcL.hidden = !inZone;
   if ($tcR) $tcR.hidden = !inZone;
-  if ($tcJ) $tcJ.hidden = !inZone;
   if ($tcA) $tcA.hidden = !inZone;
   if ($tcM) $tcM.hidden = !on;
   if (!on) {                                 /* masquage : relâche les marches maintenues (équivalent keyup) */
@@ -72,13 +71,12 @@ function _hold(el, key) {                    /* ◀ / ▶ : marche maintenue →
   el.addEventListener("pointercancel", up);
   el.addEventListener("pointerleave", up);   /* doigt sorti du bouton → arrêt (pas besoin de pointer capture ici) */
 }
-function _tap(el, fn) {                       /* Z / E / ↩ : action immédiate à l'appui (pointerdown seul) */
+function _tap(el, fn) {                       /* E / ↩ : action immédiate à l'appui (pointerdown seul) */
   if (!el || typeof el.addEventListener !== "function") return;
   el.addEventListener("pointerdown", (e) => { try { e && e.preventDefault(); } catch (_e) {} try { fn(); } catch (_e2) {} });
 }
 _hold($tcL, "a");   /* gauche */
 _hold($tcR, "d");   /* droite */
-_tap($tcJ, () => carteJump());                 /* Z : saut (même garde que le clavier : au sol / pas de fondu) */
 _tap($tcA, () => carteAction());               /* E : action universelle (PNJ → porte → accusé) */
 _tap($tcM, () => carteEsc());                  /* ↩ menu : Échap en carte (dialogue ouvert → valider/fermer ; sinon retour from) */
 

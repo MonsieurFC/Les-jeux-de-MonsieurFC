@@ -382,13 +382,15 @@ const RESET_WINDOW = 4;
 let toastMsg = "", toastUntil = -1;     /* {message, échéance tGlobal} — rendu en bas d'écran (menu/synth/pick) */
 
 /* M5-S8 — mode « carte » : une zone = un écran unique 320×180.
-   Physique déterministe : gravité constante, saut par impulsion, plateformes one-way (carrière).
+   Physique déterministe : gravité constante, le joueur reste au sol. Saut supprimé — il ne
+   servait à rien (aucune étape n'exige de monter sur un plateau) ; les plateaux de la carrière
+   ne sont plus qu'un décor (plus de collision one-way).
    S11 : sortie de zone par flou (bord d'écran, E ou clic) → carte d'Athènes cliquable (hub) ;
    plus de portes linéaires ouest→est — toutes les zones restent accessibles depuis la carte. */
 let CP = null;                          /* état joueur {spr,zi,x,y,vx,vy,onGround,face,animT,from} ; null hors carte */
 const CKEYS = new Set();                /* touches de marche maintenues (hold-to-move) */
 const CPW = 24, CPSH = 36;              /* boîtier joueur = sprite natif 24 × 36 */
-const CSPEED = 110, CGRAV = 780, CJUMP = -300;  /* px/s, px/s², impulsion saut (apex ~58 px) */
+const CSPEED = 110, CGRAV = 780;        /* px/s, px/s² */
 
 /* S11 : transition flou + état de la carte d'Athènes.
    TR = null | {kind: "to_map"|"to_zone", zi, t, go?, keepPos?} — t∈[0,1] sur TR_DUR s ;
@@ -991,7 +993,7 @@ function drawPick() {
 /* ---------- M5-S8 / S11 : mode « carte » — une zone = un écran unique 320×180 (plus de caméra) ----------
    Les 8 zones (ZONES, ouest→est) sont des pièces de ville ; la sortie se fait par flou aux
    bords (E ou clic sur la bande) → carte d'Athènes cliquable (hub) → voyage vers n'importe
-   quelle zone. Le sol y=148 est commun ; les plats one-way n'existent que dans la zone
+   quelle zone. Le sol y=148 est commun ; les plateaux décoratifs (échafaudage) n'existent que dans la zone
    carrière (index 0). La carte ne s'atteint plus que par une story (S7 « mode libre touche C »
    supprimé en S8). */
 function startCarte(spr, from, zi) {      /* S8 : zi = index ZONES d'entrée ; spawn à CARRIERE.spawnX */
@@ -1085,7 +1087,8 @@ function trFrame(dt) {                    /* flou monte ~TR_DUR/2 s → bascule 
   if (TR.t >= 1) { TR = null; CKEYS.clear(); _uiSync(); }   /* transition terminée : touches relâchées */
 }
 
-/* Gravité + marche (hold) ; bornes de l'écran [8..288] ; plats one-way zone carrière uniquement. */
+/* Gravité + marche (hold) ; bornes de l'écran [8..288] ; le joueur reste au sol (saut supprimé,
+   les plateaux de la carrière ne sont plus qu'un décor — aucune collision one-way). */
 function carteUpdate(dt) {
   let dir = 0;
   if (CKEYS.has("d") || CKEYS.has("D") || CKEYS.has("ArrowRight")) dir = 1;
@@ -1094,7 +1097,6 @@ function carteUpdate(dt) {
   if (dir !== 0) { CP.face = dir; CP.animT += dt; } else CP.animT = 0;
 
   CP.vy += CGRAV * dt;
-  const prevBottom = CP.y + CPSH;
   CP.x += CP.vx * dt;
   CP.y += CP.vy * dt;
 
@@ -1106,24 +1108,14 @@ function carteUpdate(dt) {
   let groundY = null;
   /* sol commun à toutes les zones */
   if (bottom >= CARRIERE.solY) groundY = CARRIERE.solY;
-  /* plateformes one-way : atterrissage en descente depuis au-dessus — zone carrière uniquement */
-  if (CP.zi === 0 && CP.vy >= 0) for (let i = 0; i < CARRIERE.plats.length; i++) {
-    const p = CARRIERE.plats[i];
-    if (prevBottom <= p.y + 1 && bottom >= p.y && CP.x + CPW > p.x && CP.x < p.x + p.w) {
-      if (groundY === null || p.y < groundY) groundY = p.y;
-    }
-  }
   if (groundY !== null) { CP.y = groundY - CPSH; CP.vy = 0; CP.onGround = true; }
   else CP.onGround = false;
 }
 
 /* ---------- T1 mobile : sémantiques partagées clavier/tactile en carte ----------
    Les boutons tactiles (js/mobile.js) et le clavier appellent les MÊMES fonctions :
-   un seul comportement, zéro divergence. Dégradé gracieux si l'appelant est absent. */
-function carteJump() {                       /* Z/W/↑ : impulsion de saut si au sol — inactif hors carte / pendant transition */
-  if (!CP || mode !== "carte" || TR) return;
-  if (CP.onGround) { CP.vy = CJUMP; CP.onGround = false; }
-}
+   un seul comportement, zéro divergence. Dégradé gracieux si l'appelant est absent.
+   (carteJump supprimée avec le saut — le joueur reste au sol.) */
 function carteAction() {                     /* E : PNJ d'abord → step au contact, sinon sortie de zone, sinon accusé */
   if (!CP || mode !== "carte" || TR) return;
   const sStory0 = CP.story;
@@ -1289,8 +1281,6 @@ function drawVille() {
       ptext(ot, 3, H - 16, "#b6e6b0", 1, "left");
     }
   }
-  ptext("q d : choisir - entrée : y aller - echap : retour", W / 2 + 1, H - 7, "#12221f", 1, "center");
-  ptext("q d : choisir - entrée : y aller - echap : retour", W / 2, H - 8, "#7ec4bb", 1, "center");
 }
 
 /* Bande de marche (jour) : pavé chaud commun à toutes les zones, sauf quand la matière
@@ -1437,12 +1427,6 @@ function drawCarte() {
   }
   X.fillStyle = "rgba(8,6,14,0.60)"; X.fillRect(2, 13, ptw(ot2) + 4, 10);
   ptext(ot2, 4, 15, "#7ec4bb", 1, "left");
-
-  /* aide en bas (deux lignes) — LOT POLISH P0 : bande d'encre dimensionnée sur la ligne 1 */
-  const aide1 = "q d : marcher - z : sauter - e : action/carte";
-  X.fillStyle = "rgba(8,6,14,0.60)"; X.fillRect(Math.floor(W / 2 - ptw(aide1) / 2 - 2), H - 18, ptw(aide1) + 4, 16);
-  ptext(aide1, W / 2, H - 16, "#7ec4bb", 1, "center");
-  ptext("echap : retour", W / 2, H - 8, "#7ec4bb", 1, "center");
 
   /* S9 : « ! » clignotant réservé à la step courante — les PNJ eux-mêmes sont rendus plus haut, triés avec le joueur */
   if (CP.story && P) {
@@ -1756,7 +1740,7 @@ function drawQMap(q, st) {                          /* question « carte » : le
   drawQHead(q);                                     /* l'en-tête masque le haut de la carte : zone 6 reste cliquable */
   if (!drawQHint(q, st)) {
     X.fillStyle = "rgba(8,14,30,0.60)"; X.fillRect(0, H - 14, W, 14);
-    ptext("clic sur une zone — ou touches 1-8", W / 2, H - 11, "#f3e6c4", 1, "center");
+    ptext("clic sur une zone", W / 2, H - 11, "#f3e6c4", 1, "center");
   }
 }
 function drawVote() {
@@ -1965,7 +1949,7 @@ window.addEventListener("keydown", (e) => {
   /* M3-S5 : en carte, les touches de jeu sont réservées au déplacement — Enter/Espace/1-4 inactifs.
      M3-S6 : la carte story répond d'abord au dialogue (Entrée/Espace = avancer, 1-3 = réponse). */
   if (mode === "carte" && CP) {
-    /* S11 : transition flou en cours → input verrouillé (marche/saut/E/Échap tous inactifs) */
+    /* S11 : transition flou en cours → input verrouillé (marche/E/Échap tous inactifs) */
     if (TR) return;
     if (k === "e" || k === "E") { carteAction(); return; }  /* S9 + T1 : E = action universelle en carte — partagée tactile/clavier */
     const sStory = CP.story;
@@ -1973,7 +1957,6 @@ window.addEventListener("keydown", (e) => {
       if (k === "Enter" || k === " ") { carteEnter(null); return; }
       if (P.dlg && P.phase === "q") { const c = qKey(k); if (c >= 0) { choose(c); return; } }
     }
-    if (k === "z" || k === "Z" || k === "w" || k === "W" || k === "ArrowUp") { carteJump(); return; } /* T1 : partagé tactile/clavier */
     if (k === "q" || k === "Q" || k === "a" || k === "A" || k === "d" || k === "D" ||
         k === "ArrowLeft" || k === "ArrowRight") { CKEYS.add(k); return; }
     return;
