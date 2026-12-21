@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallia Pacata — Romanise ta cité</title>
+  <!-- Favicon vide intentionnelle : évite le 404 automatique /favicon.ico (console propre, exigence gate M1). Icône réelle = choix enseignant plus tard. -->
+  <link rel="icon" href="data:,">
+  <style>
+    /* Palette alignée sur src/ui/theme.js (GDD #6 R-COL) + passe antique 2026-12-02 —
+       hex CSS miroir des constantes JS. */
+    html, body { margin: 0; padding: 0; height: 100%; background: #1b1712; overflow: hidden; }
+    #jeu { width: 100%; height: 100%; }
+    canvas { display: block; }
+
+    /* Overlays DOM : nomination + résumé + certificat (le reste est rendu par Phaser, GDD #6 R-PS). */
+    .overlay {
+      position: fixed; inset: 0; z-index: 10;
+      background: rgba(27, 23, 18, 0.94);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Segoe UI', Arial, sans-serif; color: #3a2a16;
+    }
+    .overlay.cache { display: none; }
+
+    /* Tablette de parchemin — miroir DOM du panneauAntique Phaser (double bordure + ombre). */
+    .carte {
+      background: linear-gradient(160deg, #efe3c8 0%, #e8d9b5 55%, #ddcaa2 100%);
+      border: 3px solid #5a4324; border-radius: 8px;
+      box-shadow: inset 0 0 0 2px #b08d3e, 0 12px 36px rgba(0, 0, 0, 0.55);
+      padding: 28px 38px; width: 520px; max-width: 92vw; text-align: center;
+      max-height: 92vh; overflow-y: auto;
+    }
+    .carte h1 { color: #6d4e1c; margin: 0 0 6px; font-size: 32px; font-family: 'Palatino Linotype', 'Book Antiqua', Georgia, serif; letter-spacing: 1px; }
+    .carte h2 { color: #6d4e1c; margin: 0 0 10px; font-size: 24px; font-family: 'Palatino Linotype', 'Book Antiqua', Georgia, serif; }
+    .carte p { margin: 4px 0 14px; color: #3a2a16; font-size: 15px; line-height: 1.45; }
+
+    input, select {
+      display: block; width: 100%; box-sizing: border-box;
+      margin: 8px 0; padding: 11px 14px; font-size: 17px;
+      border-radius: 6px; border: 2px solid #8a6b3f;
+      background: #f7efdb; color: #3a2a16; font-family: inherit;
+    }
+    input:focus, select:focus { outline: none; border-color: #6d4e1c; box-shadow: 0 0 0 2px rgba(176, 141, 62, 0.45); }
+
+    button {
+      margin-top: 12px; padding: 12px 34px; font-size: 17px; border-radius: 8px;
+      border: 2px solid #5a4324; box-shadow: inset 0 0 0 1px rgba(176, 141, 62, 0.7);
+      background: linear-gradient(180deg, #c9a24f, #a8884c); color: #241a0e;
+      font-weight: bold; cursor: pointer; font-family: inherit;
+    }
+    button:hover { background: linear-gradient(180deg, #d9b563, #b8975a); }
+
+    .err { color: #9c3d24; font-size: 13px; min-height: 16px; margin-top: 6px; }
+
+    /* Résumé (construit par src/ui/resume.js) */
+    .carte.resume .score { font-size: 20px; color: #6d4e1c; font-weight: bold; line-height: 1.5; }
+    .carte.resume .rappel { text-align: left; color: #5c4326; }
+    .question-ratee { background: rgba(90, 67, 36, 0.10); border-left: 3px solid #8a6b3f; border-radius: 6px; padding: 10px 14px; margin: 10px 0; text-align: left; }
+    .question-ratee .contexte { color: #6d4e1c; font-weight: bold; font-size: 15px; margin: 0 0 4px; }
+    .question-ratee .question { color: #3a2a16; font-size: 15px; margin: 2px 0; line-height: 1.4; }
+    .question-ratee .bonne-reponse { color: #3f6b2a; font-weight: bold; font-size: 14px; margin: 4px 0 2px; }
+    .question-ratee .explication { color: #5c4326; font-size: 13px; line-height: 1.45; margin: 2px 0 0; }
+
+    /* Boutons d'action du résumé (GDD #7 R-CER-1 : certificat + rejouer côte à côte) */
+    .carte .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+    /* Historique des campagnes au résumé (GDD #8 R-P-4 — décision enseignant QO-2 : ≤ 3 lignes, masqué si vide) */
+    .carte.resume .historique { margin-top: 18px; border-top: 2px solid rgba(90, 67, 36, 0.3); padding-top: 10px; }
+    .carte.resume .historique h2 { font-size: 19px; margin-bottom: 6px; }
+    .carte.resume .historique p.ligne-campagne { font-size: 14px; color: #5c4326; margin: 3px 0; }
+
+    /* Certificat imprimable (GDD #7 R-CER) — v15 (2026-12-17, directive enseignant) :
+       look tablette de pierre romaine (tabularium calcaire, capitales incisées, cadre en retrait).
+       Texture de pierre générée en code par src/ui/certificat.js (graine fixe, aucune image externe).
+       Champs et boutons hors impression ; la pierre est conservée au PDF (print-color-adjust). */
+    .carte.certificat {
+      width: 680px; border: none; border-radius: 14px 8px 16px 9px; /* bord pierre ébréché */
+      padding: 46px 54px; background-color: #d6c8ab; background-image: none; /* repli uni si la texture JS échoue */
+      box-shadow: inset 0 2px 5px rgba(255, 252, 240, 0.55), inset 0 -8px 18px rgba(96, 76, 46, 0.3),
+        0 16px 44px rgba(0, 0, 0, 0.6);
+      position: relative;
+    }
+    .carte.certificat::before { /* cadre en retrait de la tabula (double biseau) */
+      content: ''; position: absolute; inset: 16px; pointer-events: none;
+      border: 3px solid rgba(118, 94, 58, 0.5); border-radius: 8px 5px 9px 6px;
+      box-shadow: inset 0 2px 3px rgba(255, 252, 240, 0.5), inset 0 -2px 4px rgba(96, 76, 46, 0.28),
+        0 1px 0 rgba(255, 252, 240, 0.45);
+    }
+    .certificat h1 { /* capitales incisées — gravure romaine */
+      text-transform: uppercase; letter-spacing: 3px; font-size: 27px; color: #6a5139;
+      font-family: 'Times New Roman', 'Palatino Linotype', Georgia, serif; font-weight: 700;
+      text-shadow: 0 -1px 1px rgba(70, 52, 28, 0.5), 0 1px 1px rgba(255, 252, 240, 0.65);
+    }
+    .certificat .cert-corps {
+      text-transform: uppercase; letter-spacing: 1.6px; font-size: 16px; line-height: 2;
+      margin: 20px 0; color: #5f4b30; font-family: 'Times New Roman', Georgia, serif;
+      text-shadow: 0 -1px 1px rgba(70, 52, 28, 0.45), 0 1px 1px rgba(255, 252, 240, 0.6);
+    }
+    .certificat .cert-pied {
+      text-transform: uppercase; letter-spacing: 2px; color: #6a5139; font-size: 13px;
+      font-family: 'Times New Roman', Georgia, serif;
+      text-shadow: 0 -1px 1px rgba(70, 52, 28, 0.4), 0 1px 1px rgba(255, 252, 240, 0.55);
+    }
+    .certificat .cert-champs { display: flex; gap: 10px; margin-top: 18px; }
+    .certificat .cert-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+    /* Relevé par question (directive enseignant 2026-12-17 — avenant C GDD #7) : capitales incisées, deux colonnes. */
+    .certificat .cert-releves { margin: 20px 0; text-align: left; }
+    .certificat .cert-releves h2 {
+      text-transform: uppercase; letter-spacing: 2px; font-size: 15px; color: #6a5139;
+      font-family: 'Times New Roman', 'Palatino Linotype', Georgia, serif; font-weight: 700;
+      text-align: center; margin: 0 0 4px;
+      text-shadow: 0 -1px 1px rgba(70, 52, 28, 0.4), 0 1px 1px rgba(255, 252, 240, 0.6);
+    }
+    .certificat .cert-releves-total {
+      text-align: center; font-size: 12px; color: #5f4b30; letter-spacing: 1px; text-transform: uppercase;
+      margin: 0 0 10px; font-family: 'Times New Roman', Georgia, serif;
+    }
+    .certificat .cert-releves ul { columns: 2; column-gap: 26px; list-style: none; padding: 0; margin: 0; }
+    .certificat .cert-releves li {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
+      font-size: 11.5px; color: #5f4b30; line-height: 1.4; padding: 2.5px 0;
+      border-bottom: 1px solid rgba(118, 94, 58, 0.18); /* filet incisé discret */
+      break-inside: avoid; font-family: 'Times New Roman', Georgia, serif;
+    }
+    .certificat .cert-releves li .releve-resultat { font-weight: bold; color: #6a5139; white-space: nowrap; font-size: 11px; }
+
+    /* Plein page paysage Lettre US (directive enseignant 2026-12-17 — avenant C GDD #7, complète R-CER-6) :
+       la feuille de pierre couvre toute la page 11 × 8,5 po à l'export PDF. Rendu écran inchangé (stèle centrée). */
+    @page { size: letter landscape; margin: 0; }
+    @media print { /* R-CER-4 : seule la feuille du certificat sort de l'impression */
+      html, body { background: #fff !important; overflow: visible !important; height: 100% !important; margin: 0 !important; }
+      #jeu, .overlay:not(#overlay-certificat) { display: none !important; }
+      #overlay-certificat { position: static; background: #fff !important; display: block !important; padding: 0; margin: 0; width: 100%; height: 100%; }
+      #overlay-certificat .carte.certificat {
+        width: 100%; height: 100%; max-width: none; max-height: none; border: none; border-radius: 0;
+        box-shadow: none; margin: 0; box-sizing: border-box; overflow: hidden; /* pierre plein page paysage */
+        -webkit-print-color-adjust: exact; print-color-adjust: exact; /* la pierre sort au PDF */
+      }
+      .certificat .cert-champs, .certificat .cert-actions { display: none !important; }
+    }
+
+    /* Erreur de contenu (Acceptance B du GDD #1) */
+    .err-liste { text-align: left; margin: 10px 0 18px; padding-left: 20px; color: #9c3d24; font-size: 14px; line-height: 1.5; }
+    #overlay-chargement .carte { border-style: dashed; }
+
+    /* Bouton muet (GDD #8 R-A-4) — visible sur tous les écrans, jamais sur l'impression */
+    #btn-muet {
+      position: fixed; top: 10px; left: 12px; z-index: 40; /* au-dessus des overlays (z-index 10) — v12 (2026-12-09, demande enseignant) : coin haut-GAUCHE au lieu du haut-droit ; zone vide du HUD */
+      padding: 8px 14px; font-size: 15px; font-family: Georgia, 'Segoe UI', serif; cursor: pointer;
+      color: #f0e6d2; background: rgba(43, 38, 32, 0.92); border: 2px solid #a8884c; border-radius: 8px;
+    }
+    #btn-muet:hover { border-color: #d4af37; color: #fff; }
+
+    @media print { #btn-muet { display: none !important; } } /* le bouton ne sort pas de l'impression du certificat */
+  </style>
+</head>
+<body>
+  <div id="jeu"></div>
+
+  <!-- Chargement / erreur de contenu (Acceptance B du GDD #1) -->
+  <div id="overlay-chargement" class="overlay">
+    <div class="carte">
+      <h2>Chargement du contenu…</h2>
+      <p>Une seconde, gouverneur.</p>
+    </div>
+  </div>
+  <div id="overlay-erreur" class="overlay cache">
+    <div class="carte">
+      <h2>Le contenu du jeu n’a pas pu être chargé</h2>
+      <p>Le fichier de contenu est manquant ou invalide. Détails :</p>
+      <ul id="err-liste" class="err-liste"></ul>
+      <button id="btn-recharger">Recharger</button>
+    </div>
+  </div>
+
+  <!-- Nomination (GDD #2 R2, GDD #5 D-5-1 : foyer = menu déroulant alimenté depuis le JSON) -->
+  <div id="overlay-nomination" class="overlay cache">
+    <div class="carte">
+      <h1>GALLIA PACATA</h1>
+      <p>La Gaule conquise attend son gouverneur. Qui es-tu ?</p>
+      <input id="champ-nom" placeholder="Ton nom" maxlength="30" autocomplete="off">
+      <select id="champ-foyer"></select>
+      <div id="err-nomination" class="err"></div>
+      <button id="btn-nommer">Nommer</button>
+    </div>
+  </div>
+
+  <!-- Résumé pédagogique (GDD #5 R-RÉ) — rempli par src/ui/resume.js -->
+  <div id="overlay-resume" class="overlay cache"></div>
+
+  <!-- Certificat imprimable (GDD #7 R-CER) — rempli par src/ui/certificat.js -->
+  <div id="overlay-certificat" class="overlay cache"></div>
+
+  <script src="./lib/phaser.min.js"></script>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

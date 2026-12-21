@@ -1,0 +1,327 @@
+{
+  "parametres": {
+    "aspects_societe": ["Politique", "Économique", "Social", "Culturel"],
+    "question_aspect_template": "À quel aspect de la société rattaches-tu cette infrastructure ?",
+    "lettre_legat": "Gouverneur, l'empereur t'a confié cette cité gauloise conquise. À toi de la transformer en une véritable ville romaine, une construction à la fois. Rome compte sur toi.",
+    "titres_phases": ["La conquête", "L'intégration", "La romanisation"],
+    "foyers": ["111", "112", "113", "114"],
+    "jalons_totaux": 12,
+    "mode_evenements": "aleatoire",
+    "evenements_fixes": {
+      "1": "E1",
+      "2": "E2",
+      "3": "E6"
+    },
+    "certificat": {
+      "titre": "Certificat de gouverneur de Gaule pacifiée",
+      "corps": "Le gouverneur {nom}, du foyer {foyer}, a mené sa cité jusqu'au culte impérial. Les douze jalons de Rome sont accomplis : la Gaule est pacifiée.",
+      "pied": "Donné le {date} — Gallia Pacata"
+    }
+  },
+  "infrastructures": [
+    {
+      "id": "route",
+      "nom": "La route",
+      "phase": 1,
+      "emplacement": 1,
+      "q1": {
+        "bonnes_reponses": ["Politique", "Économique"],
+        "explication": "La route touche deux aspects de la société. D'abord le politique : elle sert le pouvoir de Rome, qui contrôle ainsi mieux son territoire. Ensuite l'économique : elle fait prospérer le commerce."
+      },
+      "q2": {
+        "question": "Quel rôle les routes jouent-elles dans l'Empire romain ?",
+        "options": [
+          "Elles permettent le déplacement rapide des soldats et des marchandises",
+          "Elles permettent d'acheminer l'eau aux grandes villes",
+          "Elles servent à entraîner les immondices de la ville dans le fleuve",
+          "Elles servent à divertir la population"
+        ],
+        "bonnes_reponses": ["Elles permettent le déplacement rapide des soldats et des marchandises"],
+        "explication": "Les routes permettaient le déplacement rapide des soldats et des marchandises, ce qui aidait Rome à contrôler et à unir son immense territoire.",
+        "source": "Cahier p.23 ; examen Q2 (la voie Appienne, doc. 5, section A)"
+      }
+    },
+    {
+      "id": "temples",
+      "nom": "Les temples",
+      "phase": 1,
+      "emplacement": 2,
+      "q1": {
+        "bonnes_reponses": ["Culturel"],
+        "explication": "Les dieux, les mythes et les croyances font partie de la culture d'une société : c'est un aspect culturel."
+      },
+      "q2": {
+        "question": "Que font les Romains avec les dieux et déesses des peuples conquis ?",
+        "options": [
+          "Ils les ajoutent à leur propre panthéon",
+          "Ils les détruisent pour imposer leurs propres dieux",
+          "Ils les chassent des provinces conquises",
+          "Ils les ignorent complètement"
+        ],
+        "bonnes_reponses": ["Ils les ajoutent à leur propre panthéon"],
+        "explication": "Les Romains n'ont pas détruit les dieux des peuples conquis : ils les ont ajoutés à leur propre panthéon. Les dieux locaux et les dieux romains étaient ainsi honorés ensemble, ce qui facilitait l'unité de l'Empire.",
+        "source": "À CONFIRMER (enseignant, 2026-11-10) : fait demandé par l'enseignant — non trouvé dans l'extrait du cahier p.19-24 ni dans l'examen ; confirmer la page du cahier ou la source du cours"
+      }
+    },
+    {
+      "id": "aqueduc",
+      "nom": "L'aqueduc",
+      "phase": 1,
+      "emplacement": 3,
+      "q1": {
+        "bonnes_reponses": ["Social"],
+        "explication": "L'eau est indispensable à la vie quotidienne de tous les habitants : c'est un aspect social."
+      },
+      "q2": {
+        "question": "À quoi servent les aqueducs ?",
+        "options": [
+          "À acheminer l'eau aux grandes villes",
+          "À permettre le déplacement rapide des soldats et des marchandises",
+          "À entraîner les immondices de la ville dans le Tibre",
+          "À divertir la population"
+        ],
+        "bonnes_reponses": ["À acheminer l'eau aux grandes villes"],
+        "explication": "Les aqueducs permettaient d'acheminer l'eau aux grandes villes. C'est grâce à eux que la population pouvait boire et que la vie quotidienne de la cité était plus confortable.",
+        "source": "Cahier p.23 (L696-697) ; examen doc. 6, section A (Pline le Jeune et Trajan, aqueduc de Nicomédie)"
+      }
+    },
+    {
+      "id": "thermes",
+      "nom": "Les thermes",
+      "phase": 2,
+      "emplacement": 4,
+      "q1": {
+        "bonnes_reponses": ["Social"],
+        "explication": "Les lieux où les citoyens se retrouvent au quotidien, comme les bains publics, touchent à la vie de la cité : c'est un aspect social."
+      },
+      "q2": {
+        "question": "Qui pouvait se baigner dans les thermes ?",
+        "options": [
+          "Les citoyens de toutes les classes sociales",
+          "Uniquement les patriciens",
+          "Uniquement les soldats de l'armée",
+          "Uniquement les prêtres des temples"
+        ],
+        "bonnes_reponses": ["Les citoyens de toutes les classes sociales"],
+        "explication": "Les thermes étaient des bains publics destinés aux citoyens de toutes les classes sociales : tout citoyen pouvait s'y baigner, quel que soit son rang.",
+        "source": "Cahier p.23"
+      }
+    },
+    {
+      "id": "egout",
+      "nom": "L'égout",
+      "phase": 2,
+      "emplacement": 5,
+      "q1": {
+        "bonnes_reponses": ["Social"],
+        "explication": "La propreté et la santé des habitants touchent à la vie quotidienne de la cité : c'est un aspect social."
+      },
+      "q2": {
+        "question": "Quel est le rôle des égouts dans les villes romaines ?",
+        "options": [
+          "À diminuer la vermine et les maladies dans la cité",
+          "À acheminer l'eau aux grandes villes",
+          "À permettre le déplacement rapide des marchandises",
+          "À divertir la population"
+        ],
+        "bonnes_reponses": ["À diminuer la vermine et les maladies dans la cité"],
+        "explication": "En entraînant les immondices hors de la cité, les égouts gardaient les rues propres : la vermine et les maladies y étaient moins présentes.",
+        "source": "Cahier p.23 (égouts et latrines, infrastructures sanitaires) ; reformulation enseignant du 2026-12-02 (P1 playtest)"
+      }
+    },
+    {
+      "id": "latrines",
+      "nom": "Les latrines",
+      "phase": 2,
+      "emplacement": 6,
+      "q1": {
+        "bonnes_reponses": ["Social"],
+        "explication": "Tout ce qui touche à la santé et à l'hygiène des habitants fait partie de la vie quotidienne : c'est un aspect social."
+      },
+      "q2": {
+        "question": "Dans les villes romaines, les latrines publiques font partie de quel type d'infrastructures ?",
+        "options": [
+          "Des infrastructures sanitaires",
+          "Des infrastructures de divertissement",
+          "Des édifices religieux",
+          "Des routes et des voies de communication"
+        ],
+        "bonnes_reponses": ["Des infrastructures sanitaires"],
+        "explication": "Les latrines publiques font partie des infrastructures sanitaires de la ville : elles offrent des lieux d'hygiène à tous les habitants et protègent ainsi leur santé.",
+        "source": "Cahier p.23 ; examen Q5 (les infrastructures sanitaires — sans reproduire la question)"
+      }
+    },
+    {
+      "id": "amphitheatre",
+      "nom": "L'amphithéâtre",
+      "phase": 3,
+      "emplacement": 7,
+      "q1": {
+        "bonnes_reponses": ["Culturel"],
+        "explication": "Les spectacles et les loisirs font partie de la culture d'une société : c'est un aspect culturel."
+      },
+      "q2": {
+        "question": "Que peut-on voir dans un amphithéâtre romain ?",
+        "options": [
+          "Des combats de gladiateurs",
+          "Des courses de chars",
+          "Des pièces de théâtre",
+          "Des bains publics"
+        ],
+        "bonnes_reponses": ["Des combats de gladiateurs"],
+        "explication": "L'amphithéâtre romain servait aux combats de gladiateurs, qui attiraient de grandes foules de spectateurs.",
+        "source": "Cahier p.23 ; examen Q11 (les divertissements, influence culturelle de Rome)"
+      }
+    },
+    {
+      "id": "theatre",
+      "nom": "Le théâtre",
+      "phase": 3,
+      "emplacement": 8,
+      "q1": {
+        "bonnes_reponses": ["Culturel"],
+        "explication": "Les spectacles et les grands rassemblements pour se divertir font partie de la culture : c'est un aspect culturel."
+      },
+      "q2": {
+        "question": "Les théâtres, les amphithéâtres et les cirques sont construits partout dans l'Empire pour…",
+        "options": [
+          "Divertir la population",
+          "Accueillir les soldats de l'armée",
+          "Stocker les marchandises du commerce",
+          "Héberger les gouverneurs de province"
+        ],
+        "bonnes_reponses": ["Divertir la population"],
+        "explication": "Les théâtres, les amphithéâtres et les cirques sont des infrastructures de divertissement construites partout dans l'Empire pour divertir la population.",
+        "source": "Cahier p.23 (devoirs du gouverneur : divertir la population) ; examen Q11 (les divertissements, influence culturelle de Rome)"
+      }
+    },
+    {
+      "id": "cirque",
+      "nom": "Le cirque",
+      "phase": 3,
+      "emplacement": 9,
+      "q1": {
+        "bonnes_reponses": ["Culturel"],
+        "explication": "Les grandes manifestations de divertissement, ouvertes à la foule, font partie de la culture : c'est un aspect culturel."
+      },
+      "q2": {
+        "question": "Que se passe-t-il dans un cirque romain ?",
+        "options": [
+          "Des courses de chars",
+          "Des combats de gladiateurs",
+          "Des pièces de théâtre",
+          "Des cérémonies religieuses"
+        ],
+        "bonnes_reponses": ["Des courses de chars"],
+        "explication": "Le cirque romain servait aux courses de chars, qui attiraient de grandes foules de spectateurs.",
+        "source": "Cahier p.23 ; examen Q11 (les divertissements, influence culturelle de Rome)"
+      }
+    }
+  ],
+  "evenements": [
+    {
+      "id": "E1",
+      "titre": "Le panthéon romain",
+      "bandeau": "Des prêtres romains arrivent dans ta cité avec leurs statues de dieux. Les habitants remarquent que ces divinités ressemblent étrangement à celles d'un autre peuple.",
+      "question": "Le panthéon des dieux romains ressemble beaucoup à celui de quelle civilisation ?",
+      "options": [
+        "Les Grecs",
+        "Les Égyptiens",
+        "Les Perses",
+        "Les Germains"
+      ],
+      "bonnes_reponses": ["Les Grecs"],
+      "explication": "Le panthéon romain, c'est-à-dire l'ensemble des dieux romains, ressemble beaucoup à celui des Grecs. Les Romains ont emprunté aux Grecs leurs dieux et leurs mythes, et les ont faits siens.",
+      "source": "Cahier p.23 ; examen Q4 (conséquence de la conquête de la Grèce)"
+    },
+    {
+      "id": "E2",
+      "titre": "Travailler pour Rome",
+      "bandeau": "Des habitants de ta cité viennent te voir, gouverneur : certains veulent travailler pour toi, mais ils doivent d'abord apprendre une langue.",
+      "question": "Quelle langue les habitants de ta cité devront-ils apprendre pour travailler pour toi, gouverneur ?",
+      "options": [
+        "Le latin",
+        "Le grec",
+        "Le gaulois",
+        "Le français"
+      ],
+      "bonnes_reponses": ["Le latin"],
+      "explication": "Le latin est la langue officielle de l'Empire romain. Comme la culture romaine, il se répand dans tout le bassin méditerranéen.",
+      "source": "Cahier p.23 (L710-712 : le latin, langue officielle de l'Empire, se répand dans tout le bassin méditerranéen) ; examen doc. 7, section A (inscription en latin sur l'arc de Titus : le latin devient la langue de l'administration dans l'ensemble des provinces)"
+    },
+    {
+      "id": "E3",
+      "titre": "L'Édit perpétuel",
+      "bandeau": "Une caravane apporte les nouvelles lois de l'Empire, rassemblées dans un édit officiel. Désormais, les mêmes règles s'appliqueront dans toutes les provinces.",
+      "question": "Sous quel empereur l'Édit perpétuel, qui rend les mêmes lois applicables à tout l'Empire, est-il instauré en 131 ?",
+      "options": [
+        "Hadrien",
+        "Auguste",
+        "Dioclétien",
+        "Constantin"
+      ],
+      "bonnes_reponses": ["Hadrien"],
+      "explication": "L'Édit perpétuel est instauré en 131 par l'empereur Hadrien. Dorénavant, les mêmes lois sont appliquées partout dans l'Empire, et seul l'empereur a le pouvoir de les modifier.",
+      "source": "Cahier p.22 ; examen doc. 14, section A + Q7 (l'Édit perpétuel)"
+    },
+    {
+      "id": "E4",
+      "titre": "L'architecture",
+      "bandeau": "Des maçons romains arrivent dans ta cité avec leurs plans. Ils préparent une nouvelle construction dont le style étonne les habitants.",
+      "question": "L'architecture romaine ressemble beaucoup à celle de quelle civilisation ?",
+      "options": [
+        "La Grèce",
+        "L'Égypte",
+        "La Perse",
+        "La Mésopotamie"
+      ],
+      "bonnes_reponses": ["La Grèce"],
+      "explication": "L'architecture romaine ressemble beaucoup à l'architecture de la Grèce : temples, colonnes et autres constructions s'inspirent du style grec.",
+      "source": "Cahier p.23 ; examen doc. 10, section A (théâtre grec d'Athènes) + Q4"
+    },
+    {
+      "id": "E5",
+      "titre": "Le culte impérial",
+      "bandeau": "L'empereur envoie une nouvelle consigne : son effigie doit être reproduite sur de nombreux objets destinés à toute la province.",
+      "question": "Que frappe-t-on à l'effigie de l'empereur pour renforcer le sentiment d'appartenance à l'Empire ?",
+      "options": [
+        "Des pièces de monnaie",
+        "Des temples",
+        "Des statues",
+        "Des autels"
+      ],
+      "bonnes_reponses": ["Des pièces de monnaie"],
+      "explication": "Pour renforcer le sentiment d'appartenance à l'Empire romain chez les peuples conquis, les Romains frappent des pièces de monnaie à l'effigie de l'empereur. Ils élèvent aussi des autels, des statues et des temples en son honneur, et organisent des jeux, mais seul l'argent se frappe à l'effigie de l'empereur.",
+      "source": "Cahier p.20 ; examen Q3 (l'empereur, chef religieux de l'État romain)"
+    },
+    {
+      "id": "E6",
+      "titre": "L'administration des provinces",
+      "bandeau": "Un inspecteur de l'Empire arrive dans ta cité : il veut vérifier comment tu remplis tes devoirs de gouverneur de province.",
+      "question": "Quel est l'un des devoirs du gouverneur dans l'administration de sa province ?",
+      "options": [
+        "Percevoir les impôts",
+        "Faire les lois de l'Empire",
+        "Diriger le sénat de Rome",
+        "Juger tous les citoyens de l'Empire"
+      ],
+      "bonnes_reponses": ["Percevoir les impôts"],
+      "explication": "Le gouverneur de province doit entre autres respecter la loi et percevoir les impôts. Faire les lois, c'est le rôle de l'empereur, pas du gouverneur.",
+      "source": "Cahier p.23 (L680-686 : les provinces romaines administrées par un gouverneur — devoirs : respecter la __, __ l'armée, percevoir les __, __ les infrastructures, divertir la __) ; examen doc. 6, section A (Rome administre ses provinces grâce à des gouverneurs — Pline le Jeune et Trajan) + Q11 (contrôle politique des provinces)"
+    }
+  ],
+  "beats_narratifs": [
+    {
+      "phase": 1,
+      "texte": "La conquête est accomplie, gouverneur. Les routes mènent les légions, une statue de l'empereur a été érigée, et l'eau coule déjà dans ta cité. Mais un territoire conquis n'est pas encore un territoire gagné."
+    },
+    {
+      "phase": 2,
+      "texte": "Thermes, égouts et latrines : ta cité vit de plus en plus à la romaine, et tes citoyens partagent les mêmes habitudes. La Gaule s'intègre peu à peu à l'Empire. Il ne reste qu'une dernière étape."
+    },
+    {
+      "phase": 3,
+      "texte": "Amphithéâtre, théâtre et cirque : ta cité est devenue une véritable ville romaine. Le culte impérial est à son comble, et la Gaule est pacifiée. Rome t'attend, gouverneur."
+    }
+  ]
+}
