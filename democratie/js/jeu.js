@@ -1449,7 +1449,15 @@ function drawCarte() {
     const tg = sliceTarget();
     if (tg && !CP.story.end) {
       if (tg.zone === CP.zi) {
-        if (!P.dlg && Math.floor(tGlobal * 2) % 2 === 0) ptext("!", tg.x + 12, CARRIERE.solY - CPSH - 10, "#ffe9a8", 1, "center");
+        /* « ! » plus visible : rouge vif cerclé d'encre (#0a0812) — contraste max sur tous les décors, clignotement 2 Hz */
+        if (!P.dlg && Math.floor(tGlobal * 2) % 2 === 0) {
+          const bx = tg.x + 12, by = CARRIERE.solY - CPSH - 10;
+          ptext("!", bx - 1, by, "#0a0812", 1, "center");
+          ptext("!", bx + 1, by, "#0a0812", 1, "center");
+          ptext("!", bx, by - 1, "#0a0812", 1, "center");
+          ptext("!", bx, by + 1, "#0a0812", 1, "center");
+          ptext("!", bx, by, "#ff4633", 1, "center");
+        }
       } else {
         const dirTxt = (tg.zone > CP.zi) ? "→" : "←";           /* hors zone : indice de direction au centre-haut */
         const dtx = dirTxt + " zone " + ZONES[tg.zone].n;
