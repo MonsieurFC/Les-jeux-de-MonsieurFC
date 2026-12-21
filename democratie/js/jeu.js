@@ -455,7 +455,7 @@ function startRun(i) {
   P = { run, si: 0, li: 0, phase: "lines", q: null, voteT: 0, voteDone: false, okT: -1, items: [], score: { ok: 0 }, qorder: null, dorder: null, torder: null };
   enterScene(0);
   mode = "play";
-  AU.setTrack("jour");
+  AU.setTrack(run.id);                     /* piste du destin — ambiance musicale propre (MUSIC[run.id]) */
   AU.sfx("click");
 }
 function enterScene(i) {
@@ -686,7 +686,7 @@ function advance() {
        assoc/tri : les paires/cases déjà justes restent acquises (relaunchQ). */
     if (P.q.wrong) { relaunchQ(); try { if (typeof AU !== "undefined" && AU.sfx) AU.sfx("ui_retry"); } catch (e) {} }
   } else if (P.phase === "vote") {
-    if (P.voteT > 0.9) { try { AU.setTrack("jour"); } catch (e) {} afterQ(); }   /* LOT audio : le moment du vote est passé */
+    if (P.voteT > 0.9) { try { AU.setTrack(P.run.id); } catch (e) {} afterQ(); }   /* LOT audio : le moment du vote est passé — retour à la piste du destin */
   } else if (P.phase === "reward") afterReward();
   else if (P.phase === "gate") afterGate();
 }
@@ -711,7 +711,7 @@ function startSlice(i) {                   /* P = shape de startRun + champ dlg 
   const run = RUNS[i];
   P = { run, si: 0, li: 0, phase: "lines", q: null, voteT: 0, voteDone: false, okT: -1, items: [], score: { ok: 0 }, qorder: null, dorder: null, torder: null, dlg: false };
   startCarte(run.sprite, "pick", STORIES[run.id].spawnZone);   /* S8 : spawn à CARRIERE.spawnX dans ZONES[spawnZone] */
-  AU.setTrack("jour");                     /* remplace la piste « menu » de startCarte */
+  AU.setTrack(run.id);                      /* piste du destin — remplace la piste « menu » de startCarte */
   CP.story = { idx: 0, rwT: 0, end: false };
   todT = 0;                                /* chaque destin s'ouvre à l'aube (pas de glisse depuis le destin précédent) */
 }
@@ -817,7 +817,7 @@ function sliceAdvance() {                  /* progression du dialogue story par 
     relaunchQ();
     try { if (typeof AU !== "undefined" && AU.sfx) AU.sfx("ui_retry"); } catch (e) { try { AU.sfx("click"); } catch (e2) {} }
   } else if (P.phase === "vote") {
-    if (P.voteT > 0.9) { try { AU.setTrack("jour"); } catch (e) {} sliceNext(); }   /* LOT audio : le moment du vote est passé */
+    if (P.voteT > 0.9) { try { AU.setTrack(P.run.id); } catch (e) {} sliceNext(); }   /* LOT audio : le moment du vote est passé — retour à la piste du destin */
   } else if (P.phase === "reward") afterRewardSlice();   /* Entrée valide la récompense → gate si présent, sinon fin step */
   else if (P.phase === "gate") confirmGate();            /* Entrée/Échap confirment : consommation + fermeture */
 }
@@ -832,7 +832,7 @@ function sliceFrame(dt) {                  /* timers dialogue : vote, bonne rép
   if (!P.dlg || !sc) return;
   if (P.phase === "vote") {                /* miroir du timer play (frame L927-931) : animation puis auto-sliceNext */
     P.voteT += dt;
-    if (P.voteT > 2.1) { try { AU.setTrack("jour"); } catch (e) {} sliceNext(); }   /* LOT audio : le moment du vote est passé */
+    if (P.voteT > 2.1) { try { AU.setTrack(P.run.id); } catch (e) {} sliceNext(); }   /* LOT audio : le moment du vote est passé — retour à la piste du destin */
     return;
   }
   if (P.phase === "q" && P.q.answered !== -1 && !P.q.wrong && tGlobal - P.okT > 0.55) {
@@ -1999,7 +1999,7 @@ function frame(now) {
   if (mode === "play" && P) {
     if (P.phase === "vote") {
       P.voteT += dt;
-      if (P.voteT > 2.1) { try { AU.setTrack("jour"); } catch (e) {} afterQ(); }   /* LOT audio : le moment du vote est passé */
+      if (P.voteT > 2.1) { try { AU.setTrack(P.run.id); } catch (e) {} afterQ(); }   /* LOT audio : le moment du vote est passé — retour à la piste du destin */
     }
     if (P.phase === "q" && P.q && !P.q.wrong && P.q.answered !== -1 && tGlobal - P.okT > 0.55) afterQ();
   }
