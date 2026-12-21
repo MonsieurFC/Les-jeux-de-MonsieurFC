@@ -270,29 +270,30 @@ const AU = {
     }
   },
   /* P2-1/P4 : nappe d'ambiance bouclée (1 seul BufferSource + 1 gain max).
-     Extérieur = bruit filtré "air" ; intérieur/temple = nappe grave douce. */
+     LOT audio : le vent extérieur (ancienne branche else : bruit brun « air » bouclé
+     en continu, mixé via le bus SFX donc plus fort que la musique) est RETIRÉ à la
+     demande du joueur — jugé très désagréable. Seule subsiste la nappe grave douce
+     des lieux intérieurs (oikos/atelier/temple) ; l'extérieur n'a plus de nappe :
+     la musique du destin porte l'ambiance. */
   ambBuf(kind) {
     if (!this._ambBufs) this._ambBufs = {};
     if (this._ambBufs[kind]) return this._ambBufs[kind];
     const sr = this.ctx.sampleRate, len = Math.floor(sr * 3);
     const buf = this.ctx.createBuffer(1, len, sr), d = buf.getChannelData(0);
-    if (kind === "in") {
-      /* LOT audio : la base (2 sinusoïdes) est modulée par un souffle lent 0,05 Hz
-         (période 20 s, bien plus longue que le buffer de 3 s -> pas de boucle audible) ;
-         le terme de bruit reste non modulé (grain constant). */
-      for (let i = 0; i < len; i++) { const t = i / sr;
-        const m = 1 + 0.10 * Math.sin(2 * Math.PI * 0.05 * t);
-        d[i] = (0.30 * Math.sin(2 * Math.PI * 90 * t) + 0.10 * Math.sin(2 * Math.PI * 180 * t)) * m + (Math.random() * 2 - 1) * 0.03; }
-    } else {
-      let p = 0;
-      for (let i = 0; i < len; i++) { const w = Math.random() * 2 - 1; p += 0.02 * (w - p); d[i] = p * 3 + (Math.random() * 2 - 1) * 0.02; }
-    }
+    /* LOT audio : la base (2 sinusoïdes) est modulée par un souffle lent 0,05 Hz
+       (période 20 s, bien plus longue que le buffer de 3 s -> pas de boucle audible) ;
+       le terme de bruit reste non modulé (grain constant). */
+    for (let i = 0; i < len; i++) { const t = i / sr;
+      const m = 1 + 0.10 * Math.sin(2 * Math.PI * 0.05 * t);
+      d[i] = (0.30 * Math.sin(2 * Math.PI * 90 * t) + 0.10 * Math.sin(2 * Math.PI * 180 * t)) * m + (Math.random() * 2 - 1) * 0.03; }
     this._ambBufs[kind] = buf; return buf;
   },
   setAmbient(bg) { this._ambBG = bg || null; this._applyAmbient(); },
   _applyAmbient() {
     if (!this.ctx) return;
-    const kind = (this._ambBG && !store.muted) ? ((({ oikos: 1, atelier: 1, temple: 1 })[this._ambBG]) ? "in" : "out") : null;
+    /* LOT audio : vent retiré — seules les zones intérieures (oikos/atelier/temple)
+       gardent leur nappe ; toute autre zone -> null (silence, plus de vent). */
+    const kind = (this._ambBG && !store.muted && ({ oikos: 1, atelier: 1, temple: 1 })[this._ambBG]) ? "in" : null;
     if (kind === this._ambKind) return;
     const now = this.ctx.currentTime;
     if (this._ambGain && kind) {
